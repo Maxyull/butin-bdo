@@ -48,7 +48,7 @@ from butin.capture.ocr import TextReader
 from butin.capture.screen import GrayImage
 from butin.catalog import ItemCatalog, ItemMatcher
 
-ECHANTILLONS = Path(r"D:\DEV\bdo\echantillons")
+ECHANTILLONS = Path(__file__).resolve().parents[2] / "echantillons"
 RAFALE = "_farm-20260805-014459"
 PAS_S = 0.10
 
