@@ -126,3 +126,15 @@ class TestCoherenceEntreFichiers:
                 par_sha[ref].add(version)
         incoherents = {sha: v for sha, v in par_sha.items() if len(v) > 1}
         assert not incoherents, f"un même SHA porte plusieurs versions annoncées : {incoherents}"
+
+
+def test_dependabot_monte_codeql_d_un_seul_bloc() -> None:
+    """Régression : #141 et #142, une PR dependabot par moitié de codeql-action.
+
+    `init` écrit une configuration marquée de sa version et `analyze` refuse
+    celle d'une autre : montées séparément, les deux PR sont rouges et aucune
+    ne peut être fusionnée. La montée reste alors bloquée indéfiniment.
+    """
+    dependabot = (_WORKFLOWS.parent / "dependabot.yml").read_text(encoding="utf-8")
+    actions = dependabot.split('package-ecosystem: "github-actions"', 1)[1]
+    assert re.search(r'groups:\s+[\w-]+:\s+patterns:\s+- "github/codeql-action\*"', actions)

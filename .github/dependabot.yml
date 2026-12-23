@@ -19,3 +19,10 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "ci"
+    # `init` et `analyze` sont deux moitiés d'une même version : `analyze`
+    # refuse une configuration écrite par une autre version. Sans ce groupe,
+    # dependabot ouvre une PR par moitié et les deux sont rouges (#141, #142).
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
