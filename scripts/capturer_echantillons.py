@@ -29,7 +29,7 @@ restent à vérifier et n'ont besoin que de ça :
 2. le **mur de lignes identiques**, quand le même objet tombe plusieurs fois
    d'affilée : le seul cas que l'alignement textuel ne sait pas trancher.
 
-⚠️ Les images vont hors dépôt, dans `D:\\DEV\\bdo\\echantillons`. Une capture de
+⚠️ Les images vont hors dépôt, dans `../echantillons`, à côté de lui. Une capture de
 Black Desert contient le chat de guilde, donc des pseudonymes de tiers, plus le
 nom de famille et la position du personnage.
 
@@ -48,7 +48,7 @@ from pathlib import Path
 import mss
 from PIL import Image
 
-DESTINATION = Path(r"D:\DEV\bdo\echantillons")
+DESTINATION = Path(__file__).resolve().parents[2] / "echantillons"
 PREFIXE = "farm"
 
 
